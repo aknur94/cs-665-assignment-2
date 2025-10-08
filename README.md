@@ -1,16 +1,16 @@
 
 | CS-665       | Software Design & Patterns |
 |--------------|----------------------------|
-| Name         | FIRST_NAME LAST_NAME       |
-| Date         | MM/DD/YYYY                 |
-| Course       | Fall / Spring / Summer     |
-| Assignment # |                            |
+| Name         | Aknur Shauyenov            |
+| Date         | 10/07/2025                 |
+| Course       | Fall                       |
+| Assignment # | 2                          |
 
 # Assignment Overview
-Please add a paragraph or two overviewing the objectives of the assignment.
+You need to make pub/sub application to drivers to be notified about new order requests to be delivered.
 
 # GitHub Repository Link:
-https://github.com/{YOUR_USERNAME}/cs-665-assignment-{ASSIGNMENT_NUMBER}
+https://github.com/aknur94/cs-665-assignment-2
 
 # Implementation Description 
 
@@ -18,12 +18,12 @@ https://github.com/{YOUR_USERNAME}/cs-665-assignment-{ASSIGNMENT_NUMBER}
 For each assignment, please answer the following:
 
 - Explain the level of flexibility in your implementation, including how new object types can
-be easily added or removed in the future.
+be easily added or removed in the future. Shop can send message to Driver interface. So if in future we want to add new driver type such that pedestrian driver we can inherit it from driver class and shop will remain same.
 - Discuss the simplicity and understandability of your implementation, ensuring that it is
-easy for others to read and maintain.
-- Describe how you have avoided duplicated code and why it is important.
+easy for others to read and maintain. I'm using observer pattern. I renamed subscribe to active/enter line, unsubscribe to deactivate/leave line to be more intuitive to drivers vocabulary.
+- Describe how you have avoided duplicated code and why it is important. All subscribers have same method to receive message, so in publishing you can iterate through subscribers and call one method.
 - If applicable, mention any design patterns you have used and explain why they were
-chosen.
+chosen. I chose observer pattern. Because the problem is to deliver message to subscribers(drivers) when new order created. Observer pattern is the best solution for this.
 
 
 # Maven Commands
